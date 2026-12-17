@@ -189,6 +189,14 @@ Scaling the data is a crucial preprocessing step to ensure that all features con
 ---
 
 ## 🏃️ **4. Model Training**
+Train all models from the repository root:
+
+```bash
+python scripts/train.py --data data/creditcard_2023.csv
+```
+
+Run the tests: `pytest test`
+
 The project employs three different algorithms:
 
 ### Splitting the Data
@@ -320,7 +328,7 @@ link : http://16.170.228.250:8502
 ## 📊 **7. Monitoring and MLOps**
 
 ### Monitoring Tools:
-- **Prometheus:** Collect real-time metrics.
+- **Prometheus:** planned, not implemented yet.
 
 ### Building an MLOps Pipeline:
 1. **CI/CD with Jenkins:** Automates code integration and deployment.

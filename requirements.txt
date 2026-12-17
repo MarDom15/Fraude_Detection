@@ -16,3 +16,7 @@ tensorflow
 
 # Développement d'interfaces interactives
 streamlit
+
+# Sauvegarde des modèles et tests
+joblib
+pytest
