@@ -199,6 +199,8 @@ Run the tests: `pytest test`
 
 The project employs three different algorithms:
 
+Order of the steps: remove duplicates (16,595 rows), split, remove outliers in the training data, fit the scaler on the training data.
+
 ### Splitting the Data
 Splitting the data into training and testing sets is a critical step to evaluate the performance of machine learning models. Typically, the dataset is divided into two parts: a training set, used to train the model, and a testing set, used to assess its accuracy on unseen data. For this project, an 80/20 split is commonly used, where 80% of the data is allocated to training and 20% to testing. This approach ensures that the model generalizes well and avoids overfitting, as its performance is evaluated on data it has never encountered during training.
 
@@ -207,56 +209,23 @@ Splitting the data into training and testing sets is a critical step to evaluate
   ![Test and Training data](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/slipt.png)
 
 
-1. **Logistic Regression:** A baseline model for linear separability.
+1. **Logistic Regression:** simple baseline.
+2. **Random Forest:** 100 trees, maximum depth 10.
+3. **Deep Learning (MLP, Keras):** layers of 64, 32 and 16 neurons with dropout, 10 epochs.
 
-- logistic_regression_evaluation : Evaluation of logistic regression :
+### Results on the test set (110,407 transactions)
 
-  ![Logistic regression Evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/classification_report_logistic_regression.png)
+| Model | Precision (fraud) | Recall (fraud) | F1 (fraud) | Average precision | Missed frauds | False alarms |
+|---|---|---|---|---|---|---|
+| Logistic Regression | 0.976 | 0.931 | 0.953 | 0.9915 | 3,835 | 1,276 |
+| Random Forest | 0.988 | 0.968 | 0.978 | 0.9982 | 1,767 | 647 |
+| MLP | 0.977 | 0.972 | 0.975 | 0.9975 | 1,531 | 1,245 |
 
+The Random Forest has the best F1 score and the fewest false alarms. The MLP misses fewer frauds, but raises more false alarms. Which model fits better depends on the cost of a missed fraud and of a false alarm.
 
-Interpretation : 
-The logistic regression model demonstrated excellent performance in detecting fraudulent transactions, with an accuracy of 0.96, high recall for both classes (0.98 for non-fraudulent transactions and 0.94 for fraudulent transactions), and an F1 score of 0.96 for each class. Although the model correctly identified the majority of fraudulent transactions, it missed 3,645 frauds (false negatives), which is relatively low compared to the total number of frauds. The area under the precision-recall curve (AUPRC) is 0.9921. The data set is balanced, so this says nothing about rare fraud cases. In summary, the model is efficient, reliable, and effective in detecting fraudulent transactions while minimizing errors
+The data set is balanced (50 % fraud). In real data fraud is rare, so these scores would not carry over directly.
 
-2. **Random Forest:** A robust ensemble model for feature importance and high accuracy.
-
-- Random Forest Evaluation : Evaluation of Random Forest :
-
- ![Random Forest Evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/classification_report_random_forest.png)
-
-Interpretation : 
-The Random Forest model shows excellent performance in detecting fraudulent transactions, with a precision of 0.98 and a recall of 0.97 for frauds, and a precision of 0.97 and a recall of 0.99 for non-fraudulent transactions. The AUPRC is 0.9981. The errors are low, with only 659 false positives and 1,803 false negatives. The most important features for the model are V4, V12, and V14, which have a significant impact on predictions. Overall, the model is efficient, balanced, and reliable in detecting frauds.
-
-### Calculate probabilities for ROC Curve
-- ROC Curve : ROC Crve for and ROC score for logistic and RAndom :
-
- ![ROC Curve and ROC Score](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/ROC-AUC_%20Curve.png)
-
-
-3. **Deep Learning (MLP):** A neural network-based approach to capture complex patterns.
-
-- MLP evaluation : Evaluation of MLP :
-
-  ![MLP Evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/classification_report_MLP.png)
-
-- Epochs : 10 Epochs for training :
-
-  ![Epochs](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/epochs_MLP.png)
-
-- MLP evaluation : Evaluation of MLP :
-
-  ![MLP evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/evaluation_mlp.png)
-
-
-- Precision-Recall curve : Precision-Recall Curve MLP :
-
-  ![MLP evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/recall%20curce.png)
-
-- Training Perfomance : Training Perfomance per epochs :
-
-  ![MLP evaluation](https://github.com/MarDom15/Fraude_Detection/blob/main/image_prog/accuracy_over_epochs.png)
-
-Interpretation :MLP Exploits the power of deep learning for complex patterns.
-
+All values are in `Models/metrics.json`.
 
 ---
 
@@ -269,7 +238,7 @@ A Docker image packages the application and dependencies for portability.
 **Dockerfile:**
 ```dockerfile
 # Use a Python base image
-FROM python:3.9-slim
+FROM python:3.13-slim
 
 # Set the working directory
 WORKDIR /app

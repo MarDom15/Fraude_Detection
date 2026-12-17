@@ -9,14 +9,14 @@ matplotlib
 seaborn
 
 # Modélisation et évaluation
-scikit-learn
+scikit-learn==1.10.0
 
 # Développement et entraînement de modèles de machine learning
-tensorflow
+tensorflow==2.22.0
 
 # Développement d'interfaces interactives
 streamlit
 
 # Sauvegarde des modèles et tests
-joblib
+joblib==1.6.0
 pytest
